@@ -1,0 +1,43 @@
+name: Verify Path TSP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'PathTSP.lean'
+      - 'PathTSP/**/*.lean'
+      - 'audit/**/*.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'verify.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, check axioms and replay proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Verify from source
+        run: python3 verify.py
+      - name: Print definitions and theorem statements
+        run: lake env lean audit/Statements.lean
+      - name: Check for changes to tracked files
+        run: git diff --exit-code HEAD --
