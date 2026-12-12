@@ -1,0 +1,13 @@
+cff-version: "1.2.0"
+message: "Please cite this Lean 4 formalization using the metadata below."
+title: "Path TSP integrality gap"
+type: "software"
+authors:
+  - family-names: "Li"
+    given-names: "Hong"
+    affiliation: "School of Mathematics and Statistics, Yunnan University"
+version: "0.1.0"
+date-released: 2026-12-13
+commit: "940a6b9553e2fc7534bca946c93dd380d169fe06"
+repository-code: "https://github.com/HongLiMath/path-tsp-integrality-gap"
+url: "https://github.com/HongLiMath/path-tsp-integrality-gap/releases/tag/v0.1.0"

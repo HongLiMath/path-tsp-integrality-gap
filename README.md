@@ -1,5 +1,8 @@
 # Path TSP integrality gap
 
+**Hong Li**<br>
+School of Mathematics and Statistics, Yunnan University
+
 We [prove in Lean 4](PathTSP/Final.lean#L42) that the integrality gap of the Held–Karp relaxation for Path TSP with prescribed endpoints $s$ and $t$ is exactly $3/2$.
 
 For rational distances, we also verify a deterministic algorithm that returns a Hamiltonian $s$–$t$ path $P$ satisfying
