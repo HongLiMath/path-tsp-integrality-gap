@@ -15,4 +15,6 @@ for every feasible LP solution $x$. The algorithm's work is polynomial in the in
 
 OpenAI Codex assisted with the formal verification.
 
-The full paper will be posted on arXiv.
+**Preprint** · [The Integrality Gap for Path TSP is 3/2 (arXiv:2612.22861)](https://arxiv.org/abs/2612.22861)
+
+Some details of the Lean proof differ from those in the paper.
